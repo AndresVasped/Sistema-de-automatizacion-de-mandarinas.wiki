@@ -1,0 +1,11 @@
+## 1. Conclusiones
+
+El trabajo logró lo esperado: automatizar el proceso de clasificación de mandarinas entre grandes y pequeñas, además de su conteo. Esto demuestra que la automatización es capaz de suplir el trabajo humano, haciendo más eficiente la producción de mandarinas. Como trabajo futuro, se podría incluir la clasificación de mandarinas dañadas o descompuestas —aunque la probabilidad de que estas aparezcan es baja— y automatizar adicionalmente el conteo de cajas despachadas diariamente, para tener una retroalimentación sobre la producción diaria.
+
+Desde el punto de vista técnico, la programación en Ladder difiere considerablemente de la programación tradicional en C/C++. Un PLC está naturalmente diseñado para separar la electrónica de potencia y de control mediante relés, tal como se implementó en este proyecto. Sin embargo, el uso de OpenPLC resultó más desafiante de lo esperado: a diferencia de los sensores industriales, que ya vienen preparados para operar de forma nativa con un PLC, un sensor de uso académico no lo está. Este fue justamente el problema encontrado con el sensor ultrasónico, cuya señal de salida (Echo) es un pulso de tiempo y no una señal digital directamente interpretable por el ciclo de escaneo del PLC. Este obstáculo se resolvió realizando cambios en el diseño —e incluso mejorándolo— al optar por una clasificación mecánica (escotilla) combinada con un sensor infrarrojo para el conteo.
+
+## 1. Uso de IA
+
+1. **Herramienta de IA consultada:** Claude (Anthropic).
+2. **Enlace de la conversación / preguntas realizadas:** https://claude.ai/share/e5677068-bd35-437f-b41e-dab3f8de43da, https://claude.ai/share/87371804-222b-4eae-af57-17b3ccde953c
+3. **Cómo se validó la veracidad de la respuesta y cómo se aplicó a la solución:** La idea de la escotilla mecánica fue decidida por el equipo, y la IA ayudó a retroalimentarla y a refinar su implementación en la lógica de control. Adicionalmente, la IA ayudó a definir correctamente la conexión de los pines GPIO del relé y del sensor. En cuanto al sensor de clasificación, la IA colaboró en el proceso de decisión de migrar del sensor ultrasónico al sensor infrarrojo, tras identificar la incompatibilidad de la señal Echo con el ciclo de escaneo del PLC. Por último, la IA apoyó en la programación en lenguaje Ladder y en la redacción de esta documentación técnica.
